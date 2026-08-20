@@ -1,0 +1,83 @@
+{
+  "name": "dshgirl-starter",
+  "version": "0.1.0",
+  "description": "An integrated starter plugin for newly installed DeepSeek Harness (DSH). Combines whale-girl persona injection, desktop pet, balance widget, notes, reminders, shared long-term memory, and low-token memory tools.",
+  "author": "QCYTSN",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./client": "./lib/client.js",
+    "./protocol": "./src/protocol.js",
+    "./reducer": "./src/companion-reducer.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/",
+    "lib/",
+    "runtime/",
+    "scripts/",
+    "assets/",
+    "docs/",
+    "cordis.patch.yml",
+    "requirements.txt",
+    "README.md",
+    "README_EN.md",
+    "CHANGELOG.md",
+    "ASSET_LICENSE.md",
+    "LICENSE"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "engines": {
+    "node": ">=22.19"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-tools": "^0.1.0-rc.7",
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "scripts": {
+    "helper:headless": "py -3 runtime/helper.py --headless",
+    "helper:visual": "py -3 runtime/helper.py",
+    "build:helper:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-helper.ps1",
+    "test:helper:packaged": "node scripts/test-packaged-helper.mjs"
+  },
+  "dsh": {
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings-general",
+        "@deepseek-ai/dsh-client-ui-settings-plugins"
+      ],
+      "platform": "web"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "desktop-pet",
+    "agent-companion",
+    "whale-girl",
+    "long-term-memory",
+    "notes",
+    "reminders"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FlyingFreeOwl/dshgirl-starter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FlyingFreeOwl/dshgirl-starter/issues"
+  },
+  "homepage": "https://github.com/FlyingFreeOwl/dshgirl-starter#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.62.1"
+  }
+}

@@ -1,0 +1,22 @@
+# Node
+node_modules/
+*.log
+npm-debug.log*
+
+# Python
+.build/
+__pycache__/
+*.py[cod]
+.venv/
+
+# Built helper binary (build with scripts/build-helper.ps1)
+runtime/bin/
+*.exe
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local DSH runtime data
+.dsh/
+*.dshw-size.json
